@@ -3,76 +3,184 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>แบบฟอร์มคำสั่งซื้อ</title>
+    <title>สั่งซื้อสินค้าที่ระลึก 30 ปี สาขาวิทยาการคอมพิวเตอร์</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap');
+        body { font-family: 'Sarabun', sans-serif; }
+    </style>
 </head>
-
-
-<body class="bg-gray-100 flex items-center justify-center min-h-screen">
-    <div class="bg-white p-8 rounded-lg shadow-xl w-full max-w-2xl border-2 border-blue-400">
-        <h2 class="text-2xl font-bold text-center mb-6 text-blue-700">แบบฟอร์มสำหรับลูกค้า</h2>
-        <form action="#" method="POST" class="space-y-6">
-
-            <div>
-                <label for="full_name" class="block text-sm font-medium text-gray-700">ชื่อ-นามสกุล</label>
-                <input type="text" id="full_name" name="full_name" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
-            </div>
-
-            <div>
-                <label for="address" class="block text-sm font-medium text-gray-700">ที่อยู่</label>
-                <textarea id="address" name="address" rows="3" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"></textarea>
-            </div>
-
-            <div>
-                <label for="phone_number" class="block text-sm font-medium text-gray-700">เบอร์โทรศัพท์</label>
-                <input type="tel" id="phone_number" name="phone_number" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
-            </div>
-
-            <div>
-                <label for="items" class="block text-sm font-medium text-gray-700">รายการสินค้า (ระบุรายละเอียด)</label>
-                <textarea id="items" name="items" rows="4" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm"></textarea>
-            </div>
-
-            <div>
-                <label for="slip" class="block text-sm font-medium text-gray-700">อัปโหลดรูปสลิป</label>
-                <input type="file" id="slip" name="slip" accept="image/*" required class="mt-1 block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100">
-            </div>
-
-            <div>
-                <label for="purchase_date" class="block text-sm font-medium text-gray-700">วันที่ซื้อ</label>
-                <input type="date" id="purchase_date" name="purchase_date" required class="mt-1 block w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm">
-            </div>
-
-            <div>
-                <label class="block text-sm font-medium text-gray-700">การจัดส่ง</label>
-                <div class="mt-2 space-y-2">
-                    <div class="flex items-center">
-                        <input id="delivery" name="delivery_option" type="radio" value="จัดส่ง" required class="focus:ring-blue-500 h-4 w-4 text-blue-600 border-gray-300">
-                        <label for="delivery" class="ml-3 block text-sm font-medium text-gray-700">จัดส่ง</label>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-gradient-to-r from-blue-800 to-blue-600 text-white shadow-lg">
+        <div class="container mx-auto px-6 py-6">
+            <div class="text-center">
+                <div class="flex justify-center items-center space-x-4 mb-4">
+                    <div class="bg-white p-3 rounded-full">
+                        <svg class="w-10 h-10 text-blue-800" fill="currentColor" viewBox="0 0 20 20">
+                            <path d="M3 4a1 1 0 011-1h12a1 1 0 011 1v2a1 1 0 01-1 1H4a1 1 0 01-1-1V4zM3 10a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H4a1 1 0 01-1-1v-6zM14 9a1 1 0 00-1 1v6a1 1 0 001 1h2a1 1 0 001-1v-6a1 1 0 00-1-1h-2z"/>
+                        </svg>
                     </div>
-                    <div class="flex items-center">
-                        <input id="pickup" name="delivery_option" type="radio" value="รับเอง ที่อาคาร 60 ปี ชั้น 6(สาขาวิชาวิทยาการคอมพิวเตอร์) ห้องชมรมคอมพิวเตอร์ มหาวิทยาลัยแม่โจ้" class="focus:ring-blue-500 h-4 w-4 text-blue-600 border-gray-300">
-                        <label for="pickup" class="ml-3 block text-sm font-medium text-gray-700">รับเอง ที่อาคาร 60 ปี ชั้น 6(สาขาวิชาวิทยาการคอมพิวเตอร์) ห้องชมรมคอมพิวเตอร์ มหาวิทยาลัยแม่โจ้</label>
+                    <div>
+                        <h1 class="text-3xl font-bold">สินค้าที่ระลึก 30 ปี</h1>
+                        <p class="text-xl text-blue-100">สาขาวิทยาการคอมพิวเตอร์</p>
                     </div>
                 </div>
+                <p class="text-lg text-blue-100">ครบรอบ 30 ปี แห่งความภาคภูมิใจ</p>
             </div>
+        </div>
+    </header>
 
-            <div>
-                <label for="payment_method" class="block text-sm font-medium text-gray-700">ช่องทางการชำระเงิน</label>
-                <select id="payment_method" name="payment_method" required class="mt-1 block w-full pl-3 pr-10 py-2 text-base border-gray-300 focus:outline-none focus:ring-blue-500 focus:border-blue-500 sm:text-sm rounded-md">
-                    <option value="">-- กรุณาเลือกช่องทาง --</option>
-                    <option value="bank_transfer">โอนเงินผ่านธนาคาร</option>
-                    <option value="promptpay">พร้อมเพย์</option>
-                    <option value="credit_card">บัตรเครดิต</option>
-                </select>
-            </div>
+    <div class="container mx-auto px-6 py-8">
+        <!-- Order Form -->
+        <div class="bg-white rounded-xl shadow-lg p-8">
+            <h2 class="text-2xl font-bold text-gray-800 mb-6 border-b pb-4">แบบฟอร์มสั่งซื้อสินค้า</h2>
+            
+            <form class="space-y-8">
+                <!-- Customer Information -->
+                <div class="bg-blue-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-6">ข้อมูลลูกค้า</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-lg font-medium text-gray-700 mb-3">ชื่อ <span class="text-red-500">*</span></label>
+                            <input type="text" class="w-full p-4 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:outline-none" placeholder="ระบุชื่อ" required>
+                        </div>
+                        <div>
+                            <label class="block text-lg font-medium text-gray-700 mb-3">นามสกุล <span class="text-red-500">*</span></label>
+                            <input type="text" class="w-full p-4 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:outline-none" placeholder="ระบุนามสกุล" required>
+                        </div>
+                    </div>
 
-            <div>
-                <button type="submit" class="w-full flex justify-center py-2 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500">
-                    ส่งแบบฟอร์ม
-                </button>
-            </div>
-        </form>
-    </div>
-</body>
-</html>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+                        <div>
+                            <label class="block text-lg font-medium text-gray-700 mb-3">เบอร์โทรศัพท์ <span class="text-red-500">*</span></label>
+                            <input type="tel" class="w-full p-4 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:outline-none" placeholder="081-234-5678" required>
+                        </div>
+                        <div>
+                            <label class="block text-lg font-medium text-gray-700 mb-3">อีเมล</label>
+                            <input type="email" class="w-full p-4 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:outline-none" placeholder="example@email.com">
+                        </div>
+                    </div>
+
+                    <div class="mt-6">
+                        <label class="block text-lg font-medium text-gray-700 mb-3">ที่อยู่ <span class="text-red-500">*</span></label>
+                        <textarea rows="3" class="w-full p-4 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:outline-none" placeholder="ระบุที่อยู่ที่สามารถจัดส่งได้" required></textarea>
+                    </div>
+                </div>
+
+                <!-- Product Selection -->
+                <div class="bg-green-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-6">เลือกสินค้า</h3>
+                    
+                    <!-- Product 1 -->
+                    <div class="border-2 border-gray-200 rounded-lg p-6 mb-6">
+                        <div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+                            <div>
+                                <label class="block text-lg font-medium text-gray-700 mb-3">ประเภทสินค้า</label>
+                                <select class="w-full p-4 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:outline-none">
+                                    <option value="">-- เลือกสินค้า --</option>
+                                    <option value="shirt">เสื้อ (350 บาท)</option>
+                                    <option value="bag">กระเป๋า (450 บาท)</option>
+                                    <option value="cup">แก้ว (180 บาท)</option>
+                                    <option value="hat">หมวก (280 บาท)</option>
+                                    <option value="umbrella">ร่ม (320 บาท)</option>
+                                    <option value="pin">เข็มกลัด (120 บาท)</option>
+                                    <option value="notebook">สมุด (150 บาท)</option>
+                                    <option value="pen">ปากกา (90 บาท)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-lg font-medium text-gray-700 mb-3">สี/รุ่น</label>
+                                <select class="w-full p-4 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:outline-none">
+                                    <option value="">-- เลือกสี/รุ่น --</option>
+                                    <option value="white">ขาว</option>
+                                    <option value="black">ดำ</option>
+                                    <option value="navy">กรมท่า</option>
+                                    <option value="red">แดง</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-lg font-medium text-gray-700 mb-3">ขนาด</label>
+                                <select class="w-full p-4 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:outline-none">
+                                    <option value="">-- เลือกขนาด --</option>
+                                    <option value="S">S</option>
+                                    <option value="M">M</option>
+                                    <option value="L">L</option>
+                                    <option value="XL">XL</option>
+                                    <option value="XXL">XXL</option>
+                                    <option value="XXXL">XXXL</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-lg font-medium text-gray-700 mb-3">จำนวน</label>
+                                <input type="number" class="w-full p-4 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:outline-none" placeholder="1" min="1" max="10">
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <label class="block text-lg font-medium text-gray-700 mb-3">รายละเอียดเพิ่มเติม</label>
+                            <textarea rows="2" class="w-full p-4 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:outline-none" placeholder="ระบุรายละเอียดเพิ่มเติม เช่น ขอปัก/พิมพ์ชื่อ"></textarea>
+                        </div>
+                    </div>
+
+                    <!-- Add More Products Button -->
+                    <button type="button" class="w-full p-4 border-2 border-dashed border-gray-300 rounded-lg text-lg text-gray-600 hover:border-blue-500 hover:text-blue-600">
+                        + เพิ่มสินค้าอื่น
+                    </button>
+                </div>
+
+                <!-- Payment and Delivery -->
+                <div class="bg-yellow-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-6">การชำระเงินและการจัดส่ง</h3>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-lg font-medium text-gray-700 mb-3">ช่องทางการชำระเงิน <span class="text-red-500">*</span></label>
+                            <div class="space-y-3">
+                                <label class="flex items-center p-3 border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                                    <input type="radio" class="w-5 h-5 text-blue-600" name="payment" value="bank_transfer">
+                                    <span class="ml-3 text-lg">โอนเงินผ่านธนาคาร</span>
+                                </label>
+                                <label class="flex items-center p-3 border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                                    <input type="radio" class="w-5 h-5 text-blue-600" name="payment" value="promptpay">
+                                    <span class="ml-3 text-lg">พร้อมเพย์ (PromptPay)</span>
+                                </label>
+                                <label class="flex items-center p-3 border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                                    <input type="radio" class="w-5 h-5 text-blue-600" name="payment" value="cash">
+                                    <span class="ml-3 text-lg">เงินสด (รับหน้างาน)</span>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-lg font-medium text-gray-700 mb-3">การจัดส่ง <span class="text-red-500">*</span></label>
+                            <div class="space-y-3">
+                                <label class="flex items-center p-3 border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                                    <input type="radio" class="w-5 h-5 text-blue-600" name="delivery" value="pickup">
+                                    <span class="ml-3 text-lg">รับเอง (ที่คณะ)</span>
+                                </label>
+                                <label class="flex items-center p-3 border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                                    <input type="radio" class="w-5 h-5 text-blue-600" name="delivery" value="delivery">
+                                    <span class="ml-3 text-lg">จัดส่ง (+50 บาท)</span>
+                                </label>
+                                <label class="flex items-center p-3 border-2 border-gray-200 rounded-lg cursor-pointer hover:bg-gray-50">
+                                    <input type="radio" class="w-5 h-5 text-blue-600" name="delivery" value="ems">
+                                    <span class="ml-3 text-lg">EMS (+80 บาท)</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="mt-6">
+                        <label class="block text-lg font-medium text-gray-700 mb-3">วันที่ต้องการรับสินค้า</label>
+                        <input type="date" class="w-full md:w-1/2 p-4 border-2 border-gray-300 rounded-lg text-lg focus:border-blue-500 focus:outline-none">
+                    </div>
+                </div>
+
+                <!-- Payment Slip Upload -->
+                <div class="bg-purple-50 p-6 rounded-lg">
+                    <h3 class="text-xl font-semibold text-gray-800 mb-4">อัปโหลดหลักฐานการโอนเงิน</h3>
+                    <p class="text-gray-600 mb-4">หากชำระเงินแล้ว กรุณาอัปโหลดสลิปการโอนเงิน</p>
+                    
+                    <div class="border-2 border-dashed border-purple-300 rounded-lg p-8 text-center">
+                        <input type="file" class="hidden" id="payment-
